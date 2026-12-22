@@ -762,6 +762,22 @@ html[data-easy] section.card:has(#g-h),html[data-easy] section.card:has(#st-h),h
 .ft[aria-pressed="true"]{outline:3px solid var(--kcal);outline-offset:2px}
 .ft:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
 .card[aria-labelledby="f-h"]:not([data-pane~="form"]) #f-form,.card[aria-labelledby="f-h"]:not([data-pane~="form"]) #dish,.card[aria-labelledby="f-h"]:not([data-pane~="form"]) #f-src,.card[aria-labelledby="f-h"]:not([data-pane~="ai"]) #ai,.card[aria-labelledby="f-h"]:not([data-pane~="lk"]) #lk{display:none!important}
+/* vitamins & minerals */
+.mi-group{display:flex;flex-direction:column;gap:8px}
+.mi-group h3{margin:6px 0 0;font:700 .78rem var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mi-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline}
+.mi-row .nm{font-size:.9rem;font-weight:600;min-width:0;overflow-wrap:anywhere}
+.mi-row .nm small{font-weight:500;color:var(--muted);font-size:.76rem}
+.mi-row .v{font-family:var(--f-num);font-size:.8rem;color:var(--muted);white-space:nowrap;text-align:end}
+.mi-row .v b{color:var(--fg);font-size:.86rem}
+.mi-row .bar{grid-column:1 / -1;height:8px}
+.mi-row .bar i{display:block;height:100%;border-radius:99px;background:var(--lime)}
+.mi-row.lim .bar i{background:var(--water)}
+.mi-row.lim.over .bar i{background:var(--danger)}
+.mi-row.lim.over .v b{color:var(--danger)}
+.mi-note{margin:0;font-size:.8rem;color:var(--muted);line-height:1.45}
+.mi-note a{color:inherit}
+.mi-cov{margin:0;font-size:.86rem}
 </style>
 </head>
 <body>
@@ -877,6 +893,11 @@ html[data-easy] section.card:has(#g-h),html[data-easy] section.card:has(#st-h),h
       <div class="chip c"><span class="label" data-t="carBurn">Kardiyo</span><span class="v num" id="b-c">0</span></div>
       <div class="chip t"><span class="label" data-t="net">Net kalori</span><span class="v num" id="b-n">0</span></div>
     </div>
+  </section>
+
+  <section class="card" aria-labelledby="mi-h" id="mi-card">
+    <div class="sec-head"><h2 id="mi-h"><span class="dot" style="background:var(--lime)"></span><span data-t="miTitle">Vitaminler ve mineraller</span></h2><span class="tot" id="mi-tot"></span></div>
+    <div id="mi-body"></div>
   </section>
 
   <section class="card" aria-labelledby="f-h">
@@ -1091,7 +1112,7 @@ const T = {
     prevDay:"Önceki gün",
     cHeight:"Boy",
     cSrc:"Formüller ve kaynaklar ↓",
-    sciTitle:"Formüller ve bilimsel kaynaklar", sciBody:"<p class=\"lead\">Bu uygulamadaki tüm hesaplar, beslenme ve spor biliminde uluslararası kabul görmüş, hakemli bilimsel dergilerde yayımlanmış yöntemlere dayanır. Diyetisyenler, doktorlar ve spor bilimciler dünya genelinde aynı yöntemleri kullanır.</p>\n<div class=\"sci-item\"><h3>1. Bazal metabolizma: Mifflin-St Jeor denklemi</h3>\n<code>Erkek: 10 × kilo(kg) + 6,25 × boy(cm) − 5 × yaş + 5\nKadın: 10 × kilo(kg) + 6,25 × boy(cm) − 5 × yaş − 161</code>\n<p>Vücudun dinlenirken harcadığı enerjiyi tahmin eder. Amerikan Beslenme ve Diyetetik Akademisi için yapılan sistematik incelemede sağlıklı yetişkinlerde en isabetli denklem bulunmuştur.</p>\n<p class=\"ref\">Mifflin MD, St Jeor ST ve ark. <i>Am J Clin Nutr</i> 1990;51(2):241–247. <a href=\"https://pubmed.ncbi.nlm.nih.gov/2305711/\" target=\"_blank\" rel=\"noopener\">PubMed</a> · Frankenfield D ve ark. <i>J Am Diet Assoc</i> 2005;105(5):775–789. <a href=\"https://pubmed.ncbi.nlm.nih.gov/15883556/\" target=\"_blank\" rel=\"noopener\">PubMed</a></p></div>\n<div class=\"sci-item\"><h3>2. Günlük harcama: hareket katsayısı</h3>\n<code>Günlük harcama = Bazal metabolizma × hareket katsayısı (1,2 · 1,375 · 1,55 · 1,725 · 1,9)</code>\n<p>Günlük hareket seviyesine göre toplam enerji ihtiyacını verir; klinik beslenmede standart olarak kullanılır.</p></div>\n<div class=\"sci-item\"><h3>3. Kilo değişimi için kalori farkı</h3>\n<code>1 kg vücut ağırlığı ≈ 7700 kcal  (1 lb ≈ 3500 kcal)\nGünlük fark = haftalık hedef (kg) × 7700 ÷ 7</code>\n<p>Yaygın kullanılan bir yaklaşımdır. Vücut zamanla uyum sağladığı için kilo kaybı ilerledikçe yavaşlayabilir; bu yüzden kilon değiştikçe hedefleri yeniden hesaplıyoruz. Güvenli hız için haftalık değişimi vücut ağırlığının %1'iyle sınırlıyor, kaloriyi kadınlarda 1200, erkeklerde 1500 kcal'nin ve bazal metabolizmanın altına indirmiyoruz. ABD Hastalık Kontrol Merkezi (CDC) haftada 0,5–1 kg (1–2 lb) kaybı sağlıklı kabul eder.</p>\n<p class=\"ref\">Hall KD ve ark. <i>The Lancet</i> 2011;378:826–837 · CDC, “Losing Weight”. <a href=\"https://webharvest.gov/congress115th/20181203203029/https://www.cdc.gov/healthyweight/losing_weight/index.html\" target=\"_blank\" rel=\"noopener\">Arşiv</a></p></div>\n<div class=\"sci-item\"><h3>4. Protein ihtiyacı</h3>\n<code>Kilo verme ya da alma: 1,8 g × kilo(kg)    Koruma: 1,6 g × kilo(kg)\nKilo fazlası varsa (VKİ ≥ 25) hedef kilo kullanılır.</code>\n<p>Uluslararası Spor Beslenmesi Derneği (ISSN), egzersiz yapan kişiler için günde kg başına 1,4–2,0 g protein önerir; kilo verirken kas kaybını azaltmak için daha yüksek alım faydalı olabilir.</p>\n<p class=\"ref\">Jäger R ve ark. ISSN Position Stand: protein and exercise. <i>J Int Soc Sports Nutr</i> 2017;14:20. <a href=\"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5477153/\" target=\"_blank\" rel=\"noopener\">PMC</a></p></div>\n<div class=\"sci-item\"><h3>5. Su ihtiyacı</h3>\n<code>Günlük su ≈ 35 ml × kilo(kg)</code>\n<p>Klinikte kullanılan pratik bir kuraldır. Avrupa Gıda Güvenliği Otoritesi (EFSA), yetişkin kadınlar için günde 2,0 L, erkekler için 2,5 L toplam su alımını yeterli kabul eder (yiyeceklerden gelen su dahil).</p>\n<p class=\"ref\">EFSA Panel on Dietetic Products, Nutrition and Allergies. Scientific Opinion on Dietary Reference Values for water. <i>EFSA Journal</i> 2010;8(3):1459.</p></div>\n<div class=\"sci-item\"><h3>6. Spor ve kardiyoda yakılan kalori</h3>\n<code>Yakılan kcal = MET × kilo(kg) × süre(saat)\nYürüyüş bandı (ACSM): VO₂ = 0,1×hız + 1,8×hız×eğim + 3,5   (koşuda 0,2 ve 0,9)\nhız m/dk, eğim ondalık (%8 = 0,08); MET = VO₂ ÷ 3,5</code>\n<p>MET değerleri, binlerce aktivitenin enerji maliyetini listeleyen Fiziksel Aktiviteler Kompendiyumu'ndan alınır. Yürüyüş bandı hesapları Amerikan Spor Hekimliği Koleji'nin (ACSM) metabolik denklemleridir.</p>\n<p class=\"ref\">Ainsworth BE ve ark. 2011 Compendium of Physical Activities. <i>Med Sci Sports Exerc</i> 2011;43(8):1575–1581. <a href=\"https://pubmed.ncbi.nlm.nih.gov/21681120/\" target=\"_blank\" rel=\"noopener\">PubMed</a> · ACSM's Guidelines for Exercise Testing and Prescription.</p></div>\n<div class=\"sci-item\"><h3>7. Besin değerleri</h3>\n<p>Hazır listedeki değerler 100 g başına genel ortalamalardır (ABD Tarım Bakanlığı FoodData Central verileriyle uyumlu). Paketli ürünler Open Food Facts açık veritabanından gelir.</p>\n<p class=\"ref\"><a href=\"https://fdc.nal.usda.gov/\" target=\"_blank\" rel=\"noopener\">USDA FoodData Central</a> · <a href=\"https://world.openfoodfacts.org/\" target=\"_blank\" rel=\"noopener\">Open Food Facts</a></p></div>\n<p class=\"limits\">Bu formüller ortalama kişiler için geliştirilmiştir; gerçek değerler bireyden bireye ±%10 civarında farklılık gösterebilir. Uygulama tıbbi tavsiye vermez. 18 yaş altı, hamilelik, emzirme ya da bir sağlık sorunun varsa doktoruna veya diyetisyenine danış.</p>",
+    sciTitle:"Formüller ve bilimsel kaynaklar", sciBody:"<p class=\"lead\">Bu uygulamadaki tüm hesaplar, beslenme ve spor biliminde uluslararası kabul görmüş, hakemli bilimsel dergilerde yayımlanmış yöntemlere dayanır. Diyetisyenler, doktorlar ve spor bilimciler dünya genelinde aynı yöntemleri kullanır.</p>\n<div class=\"sci-item\"><h3>1. Bazal metabolizma: Mifflin-St Jeor denklemi</h3>\n<code>Erkek: 10 × kilo(kg) + 6,25 × boy(cm) − 5 × yaş + 5\nKadın: 10 × kilo(kg) + 6,25 × boy(cm) − 5 × yaş − 161</code>\n<p>Vücudun dinlenirken harcadığı enerjiyi tahmin eder. Amerikan Beslenme ve Diyetetik Akademisi için yapılan sistematik incelemede sağlıklı yetişkinlerde en isabetli denklem bulunmuştur.</p>\n<p class=\"ref\">Mifflin MD, St Jeor ST ve ark. <i>Am J Clin Nutr</i> 1990;51(2):241–247. <a href=\"https://pubmed.ncbi.nlm.nih.gov/2305711/\" target=\"_blank\" rel=\"noopener\">PubMed</a> · Frankenfield D ve ark. <i>J Am Diet Assoc</i> 2005;105(5):775–789. <a href=\"https://pubmed.ncbi.nlm.nih.gov/15883556/\" target=\"_blank\" rel=\"noopener\">PubMed</a></p></div>\n<div class=\"sci-item\"><h3>2. Günlük harcama: hareket katsayısı</h3>\n<code>Günlük harcama = Bazal metabolizma × hareket katsayısı (1,2 · 1,375 · 1,55 · 1,725 · 1,9)</code>\n<p>Günlük hareket seviyesine göre toplam enerji ihtiyacını verir; klinik beslenmede standart olarak kullanılır.</p></div>\n<div class=\"sci-item\"><h3>3. Kilo değişimi için kalori farkı</h3>\n<code>1 kg vücut ağırlığı ≈ 7700 kcal  (1 lb ≈ 3500 kcal)\nGünlük fark = haftalık hedef (kg) × 7700 ÷ 7</code>\n<p>Yaygın kullanılan bir yaklaşımdır. Vücut zamanla uyum sağladığı için kilo kaybı ilerledikçe yavaşlayabilir; bu yüzden kilon değiştikçe hedefleri yeniden hesaplıyoruz. Güvenli hız için haftalık değişimi vücut ağırlığının %1'iyle sınırlıyor, kaloriyi kadınlarda 1200, erkeklerde 1500 kcal'nin ve bazal metabolizmanın altına indirmiyoruz. ABD Hastalık Kontrol Merkezi (CDC) haftada 0,5–1 kg (1–2 lb) kaybı sağlıklı kabul eder.</p>\n<p class=\"ref\">Hall KD ve ark. <i>The Lancet</i> 2011;378:826–837 · CDC, “Losing Weight”. <a href=\"https://webharvest.gov/congress115th/20181203203029/https://www.cdc.gov/healthyweight/losing_weight/index.html\" target=\"_blank\" rel=\"noopener\">Arşiv</a></p></div>\n<div class=\"sci-item\"><h3>4. Protein ihtiyacı</h3>\n<code>Kilo verme ya da alma: 1,8 g × kilo(kg)    Koruma: 1,6 g × kilo(kg)\nKilo fazlası varsa (VKİ ≥ 25) hedef kilo kullanılır.</code>\n<p>Uluslararası Spor Beslenmesi Derneği (ISSN), egzersiz yapan kişiler için günde kg başına 1,4–2,0 g protein önerir; kilo verirken kas kaybını azaltmak için daha yüksek alım faydalı olabilir.</p>\n<p class=\"ref\">Jäger R ve ark. ISSN Position Stand: protein and exercise. <i>J Int Soc Sports Nutr</i> 2017;14:20. <a href=\"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5477153/\" target=\"_blank\" rel=\"noopener\">PMC</a></p></div>\n<div class=\"sci-item\"><h3>5. Su ihtiyacı</h3>\n<code>Günlük su ≈ 35 ml × kilo(kg)</code>\n<p>Klinikte kullanılan pratik bir kuraldır. Avrupa Gıda Güvenliği Otoritesi (EFSA), yetişkin kadınlar için günde 2,0 L, erkekler için 2,5 L toplam su alımını yeterli kabul eder (yiyeceklerden gelen su dahil).</p>\n<p class=\"ref\">EFSA Panel on Dietetic Products, Nutrition and Allergies. Scientific Opinion on Dietary Reference Values for water. <i>EFSA Journal</i> 2010;8(3):1459.</p></div>\n<div class=\"sci-item\"><h3>6. Spor ve kardiyoda yakılan kalori</h3>\n<code>Yakılan kcal = MET × kilo(kg) × süre(saat)\nYürüyüş bandı (ACSM): VO₂ = 0,1×hız + 1,8×hız×eğim + 3,5   (koşuda 0,2 ve 0,9)\nhız m/dk, eğim ondalık (%8 = 0,08); MET = VO₂ ÷ 3,5</code>\n<p>MET değerleri, binlerce aktivitenin enerji maliyetini listeleyen Fiziksel Aktiviteler Kompendiyumu'ndan alınır. Yürüyüş bandı hesapları Amerikan Spor Hekimliği Koleji'nin (ACSM) metabolik denklemleridir.</p>\n<p class=\"ref\">Ainsworth BE ve ark. 2011 Compendium of Physical Activities. <i>Med Sci Sports Exerc</i> 2011;43(8):1575–1581. <a href=\"https://pubmed.ncbi.nlm.nih.gov/21681120/\" target=\"_blank\" rel=\"noopener\">PubMed</a> · ACSM's Guidelines for Exercise Testing and Prescription.</p></div>\n<div class=\"sci-item\"><h3>7. Besin değerleri</h3>\n<p>Hazır listedeki değerler 100 g başına genel ortalamalardır (ABD Tarım Bakanlığı FoodData Central verileriyle uyumlu). Paketli ürünler Open Food Facts açık veritabanından gelir.</p>\n<p class=\"ref\"><a href=\"https://fdc.nal.usda.gov/\" target=\"_blank\" rel=\"noopener\">USDA FoodData Central</a> · <a href=\"https://world.openfoodfacts.org/\" target=\"_blank\" rel=\"noopener\">Open Food Facts</a></p></div>\n<div class=\"sci-item\"><h3>8. Vitaminler ve mineraller</h3>\n<code>Günlük miktar = Σ (yiyeceğin 100 g'daki değeri × yediğin gram ÷ 100)\n% günlük değer = günlük miktar ÷ FDA günlük değeri × 100</code>\n<p>Hazır listedeki yiyeceklerin vitamin ve mineral değerleri ABD Tarım Bakanlığı'nın FoodData Central (SR Legacy) veritabanından alınmıştır; bu veri kamu malıdır (CC0). Pirinç ve makarnada vitamin eklenmemiş, sütte D vitamini eklenmemiş değerler kullanılır; ekmek değerleri ABD'de vitamin eklenen beyaz ekmekten gelir. Bazı yiyeceklerde bazı değerler hiç ölçülmemiştir ve sayılmaz. Paketli ürünlerde yalnızca etikette yazan değerler sayılır. Günlük değerler ABD Gıda ve İlaç Dairesi'nin (FDA) yetişkinler ve 4 yaş üstü çocuklar için belirlediği değerlerdir; sodyumda bu değer bir üst sınırdır.</p>\n<p class=\"ref\"><a href=\"https://www.fda.gov/food/nutrition-facts-label/daily-value-nutrition-and-supplement-facts-labels\" target=\"_blank\" rel=\"noopener\">FDA Daily Value</a> · <a href=\"https://fdc.nal.usda.gov/\" target=\"_blank\" rel=\"noopener\">USDA FoodData Central</a> · <a href=\"https://ods.od.nih.gov/factsheets/list-all/\" target=\"_blank\" rel=\"noopener\">NIH Office of Dietary Supplements</a></p></div>\n<p class=\"limits\">Bu formüller ortalama kişiler için geliştirilmiştir; gerçek değerler bireyden bireye ±%10 civarında farklılık gösterebilir. Uygulama tıbbi tavsiye vermez. 18 yaş altı, hamilelik, emzirme ya da bir sağlık sorunun varsa doktoruna veya diyetisyenine danış.</p>",
     cTitle:"🧮 Hedeflerimi hesapla", cName:"Sana ne diye hitap edeyim?", cNamePh:"Adın veya takma adın", helloT:"Merhaba, {0} 👋", cAge:"Yaş", cSex:"Cinsiyet", cFemale:"Kadın", cMale:"Erkek", cHeightCm:"Boy (cm)", cHeightFt:"Boy (ft / in)", cAct:"Günlük hareket", cPace:"Hedefe ulaşma hızı",
     cAct_sed:"Çok az (masa başı, spor yok)", cAct_light:"Hafif (haftada 1–3 gün spor)", cAct_mod:"Orta (haftada 3–5 gün spor)", cAct_high:"Yüksek (haftada 6–7 gün spor)", cAct_athl:"Çok yüksek (ağır iş ya da günde 2 antrenman)",
     cPerWeek:"/ hafta", cRecommended:"önerilen", cUse:"Bu hedefleri kullan", cAuto:"Kilom değişince hedeflerimi otomatik güncelle",
@@ -1198,7 +1219,7 @@ const T = {
     prevDay:"Previous day",
     cHeight:"Height",
     cSrc:"Formulas and sources ↓",
-    sciTitle:"Formulas and scientific sources", sciBody:"<p class=\"lead\">Every calculation in this app is based on methods published in peer-reviewed scientific journals and accepted internationally in nutrition and sports science. Dietitians, doctors and sports scientists around the world use the same methods.</p>\n<div class=\"sci-item\"><h3>1. Resting metabolism: Mifflin-St Jeor equation</h3>\n<code>Men:   10 × weight(kg) + 6.25 × height(cm) − 5 × age + 5\nWomen: 10 × weight(kg) + 6.25 × height(cm) − 5 × age − 161</code>\n<p>Estimates the energy your body uses at rest. A systematic review for the Academy of Nutrition and Dietetics found it the most accurate equation for healthy adults.</p>\n<p class=\"ref\">Mifflin MD, St Jeor ST et al. <i>Am J Clin Nutr</i> 1990;51(2):241–247. <a href=\"https://pubmed.ncbi.nlm.nih.gov/2305711/\" target=\"_blank\" rel=\"noopener\">PubMed</a> · Frankenfield D et al. <i>J Am Diet Assoc</i> 2005;105(5):775–789. <a href=\"https://pubmed.ncbi.nlm.nih.gov/15883556/\" target=\"_blank\" rel=\"noopener\">PubMed</a></p></div>\n<div class=\"sci-item\"><h3>2. Daily burn: activity factor</h3>\n<code>Daily burn = Resting metabolism × activity factor (1.2 · 1.375 · 1.55 · 1.725 · 1.9)</code>\n<p>Gives total daily energy needs from your activity level; standard in clinical nutrition.</p></div>\n<div class=\"sci-item\"><h3>3. Calorie gap for weight change</h3>\n<code>1 kg body weight ≈ 7700 kcal  (1 lb ≈ 3500 kcal)\nDaily gap = weekly target (kg) × 7700 ÷ 7</code>\n<p>A widely used approximation. The body adapts over time, so loss can slow down; that's why goals are recalculated as your weight changes. For safety, weekly change is capped at 1% of body weight and calories never go below 1200 kcal for women, 1500 kcal for men, or your resting metabolism. The US CDC considers losing 1–2 lb (0.5–1 kg) a week healthy.</p>\n<p class=\"ref\">Hall KD et al. <i>The Lancet</i> 2011;378:826–837 · CDC, “Losing Weight”. <a href=\"https://webharvest.gov/congress115th/20181203203029/https://www.cdc.gov/healthyweight/losing_weight/index.html\" target=\"_blank\" rel=\"noopener\">Archive</a></p></div>\n<div class=\"sci-item\"><h3>4. Protein needs</h3>\n<code>Losing or gaining: 1.8 g × weight(kg)    Maintaining: 1.6 g × weight(kg)\nAbove a healthy BMI (≥ 25), goal weight is used.</code>\n<p>The International Society of Sports Nutrition (ISSN) recommends 1.4–2.0 g of protein per kg per day for people who exercise; higher intakes may help preserve muscle while losing weight.</p>\n<p class=\"ref\">Jäger R et al. ISSN Position Stand: protein and exercise. <i>J Int Soc Sports Nutr</i> 2017;14:20. <a href=\"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5477153/\" target=\"_blank\" rel=\"noopener\">PMC</a></p></div>\n<div class=\"sci-item\"><h3>5. Water needs</h3>\n<code>Daily water ≈ 35 ml × weight(kg)</code>\n<p>A practical clinical rule. The European Food Safety Authority (EFSA) sets adequate total water intake at 2.0 L a day for women and 2.5 L for men (including water from food).</p>\n<p class=\"ref\">EFSA Panel on Dietetic Products, Nutrition and Allergies. Scientific Opinion on Dietary Reference Values for water. <i>EFSA Journal</i> 2010;8(3):1459.</p></div>\n<div class=\"sci-item\"><h3>6. Calories burned in workouts</h3>\n<code>kcal burned = MET × weight(kg) × time(hours)\nTreadmill (ACSM): VO₂ = 0.1×speed + 1.8×speed×grade + 3.5   (running: 0.2 and 0.9)\nspeed in m/min, grade as a decimal (8% = 0.08); MET = VO₂ ÷ 3.5</code>\n<p>MET values come from the Compendium of Physical Activities, which lists the energy cost of thousands of activities. Treadmill figures use the American College of Sports Medicine (ACSM) metabolic equations.</p>\n<p class=\"ref\">Ainsworth BE et al. 2011 Compendium of Physical Activities. <i>Med Sci Sports Exerc</i> 2011;43(8):1575–1581. <a href=\"https://pubmed.ncbi.nlm.nih.gov/21681120/\" target=\"_blank\" rel=\"noopener\">PubMed</a> · ACSM's Guidelines for Exercise Testing and Prescription.</p></div>\n<div class=\"sci-item\"><h3>7. Food values</h3>\n<p>Built-in values are general averages per 100 g (in line with USDA FoodData Central). Packaged products come from the open Open Food Facts database.</p>\n<p class=\"ref\"><a href=\"https://fdc.nal.usda.gov/\" target=\"_blank\" rel=\"noopener\">USDA FoodData Central</a> · <a href=\"https://world.openfoodfacts.org/\" target=\"_blank\" rel=\"noopener\">Open Food Facts</a></p></div>\n<p class=\"limits\">These formulas are built for average people; real values can differ by about ±10% from person to person. This app doesn't give medical advice. If you're under 18, pregnant, breastfeeding or have a health condition, talk to your doctor or dietitian.</p>",
+    sciTitle:"Formulas and scientific sources", sciBody:"<p class=\"lead\">Every calculation in this app is based on methods published in peer-reviewed scientific journals and accepted internationally in nutrition and sports science. Dietitians, doctors and sports scientists around the world use the same methods.</p>\n<div class=\"sci-item\"><h3>1. Resting metabolism: Mifflin-St Jeor equation</h3>\n<code>Men:   10 × weight(kg) + 6.25 × height(cm) − 5 × age + 5\nWomen: 10 × weight(kg) + 6.25 × height(cm) − 5 × age − 161</code>\n<p>Estimates the energy your body uses at rest. A systematic review for the Academy of Nutrition and Dietetics found it the most accurate equation for healthy adults.</p>\n<p class=\"ref\">Mifflin MD, St Jeor ST et al. <i>Am J Clin Nutr</i> 1990;51(2):241–247. <a href=\"https://pubmed.ncbi.nlm.nih.gov/2305711/\" target=\"_blank\" rel=\"noopener\">PubMed</a> · Frankenfield D et al. <i>J Am Diet Assoc</i> 2005;105(5):775–789. <a href=\"https://pubmed.ncbi.nlm.nih.gov/15883556/\" target=\"_blank\" rel=\"noopener\">PubMed</a></p></div>\n<div class=\"sci-item\"><h3>2. Daily burn: activity factor</h3>\n<code>Daily burn = Resting metabolism × activity factor (1.2 · 1.375 · 1.55 · 1.725 · 1.9)</code>\n<p>Gives total daily energy needs from your activity level; standard in clinical nutrition.</p></div>\n<div class=\"sci-item\"><h3>3. Calorie gap for weight change</h3>\n<code>1 kg body weight ≈ 7700 kcal  (1 lb ≈ 3500 kcal)\nDaily gap = weekly target (kg) × 7700 ÷ 7</code>\n<p>A widely used approximation. The body adapts over time, so loss can slow down; that's why goals are recalculated as your weight changes. For safety, weekly change is capped at 1% of body weight and calories never go below 1200 kcal for women, 1500 kcal for men, or your resting metabolism. The US CDC considers losing 1–2 lb (0.5–1 kg) a week healthy.</p>\n<p class=\"ref\">Hall KD et al. <i>The Lancet</i> 2011;378:826–837 · CDC, “Losing Weight”. <a href=\"https://webharvest.gov/congress115th/20181203203029/https://www.cdc.gov/healthyweight/losing_weight/index.html\" target=\"_blank\" rel=\"noopener\">Archive</a></p></div>\n<div class=\"sci-item\"><h3>4. Protein needs</h3>\n<code>Losing or gaining: 1.8 g × weight(kg)    Maintaining: 1.6 g × weight(kg)\nAbove a healthy BMI (≥ 25), goal weight is used.</code>\n<p>The International Society of Sports Nutrition (ISSN) recommends 1.4–2.0 g of protein per kg per day for people who exercise; higher intakes may help preserve muscle while losing weight.</p>\n<p class=\"ref\">Jäger R et al. ISSN Position Stand: protein and exercise. <i>J Int Soc Sports Nutr</i> 2017;14:20. <a href=\"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5477153/\" target=\"_blank\" rel=\"noopener\">PMC</a></p></div>\n<div class=\"sci-item\"><h3>5. Water needs</h3>\n<code>Daily water ≈ 35 ml × weight(kg)</code>\n<p>A practical clinical rule. The European Food Safety Authority (EFSA) sets adequate total water intake at 2.0 L a day for women and 2.5 L for men (including water from food).</p>\n<p class=\"ref\">EFSA Panel on Dietetic Products, Nutrition and Allergies. Scientific Opinion on Dietary Reference Values for water. <i>EFSA Journal</i> 2010;8(3):1459.</p></div>\n<div class=\"sci-item\"><h3>6. Calories burned in workouts</h3>\n<code>kcal burned = MET × weight(kg) × time(hours)\nTreadmill (ACSM): VO₂ = 0.1×speed + 1.8×speed×grade + 3.5   (running: 0.2 and 0.9)\nspeed in m/min, grade as a decimal (8% = 0.08); MET = VO₂ ÷ 3.5</code>\n<p>MET values come from the Compendium of Physical Activities, which lists the energy cost of thousands of activities. Treadmill figures use the American College of Sports Medicine (ACSM) metabolic equations.</p>\n<p class=\"ref\">Ainsworth BE et al. 2011 Compendium of Physical Activities. <i>Med Sci Sports Exerc</i> 2011;43(8):1575–1581. <a href=\"https://pubmed.ncbi.nlm.nih.gov/21681120/\" target=\"_blank\" rel=\"noopener\">PubMed</a> · ACSM's Guidelines for Exercise Testing and Prescription.</p></div>\n<div class=\"sci-item\"><h3>7. Food values</h3>\n<p>Built-in values are general averages per 100 g (in line with USDA FoodData Central). Packaged products come from the open Open Food Facts database.</p>\n<p class=\"ref\"><a href=\"https://fdc.nal.usda.gov/\" target=\"_blank\" rel=\"noopener\">USDA FoodData Central</a> · <a href=\"https://world.openfoodfacts.org/\" target=\"_blank\" rel=\"noopener\">Open Food Facts</a></p></div>\n<div class=\"sci-item\"><h3>8. Vitamins and minerals</h3>\n<code>Daily amount = Σ (food's value per 100 g × grams eaten ÷ 100)\n% Daily Value = daily amount ÷ FDA Daily Value × 100</code>\n<p>Vitamin and mineral values for the built-in foods come from the US Department of Agriculture's FoodData Central (SR Legacy) database, which is public domain (CC0). Rice and pasta use unenriched values and milk uses values without added vitamin D; bread values come from US white bread, which has added vitamins. Some values were never measured for some foods and aren't counted. For packaged products, only the values printed on the label count. Daily Values are the ones the US Food and Drug Administration (FDA) set for adults and children 4 years and older; for sodium the value is an upper limit.</p>\n<p class=\"ref\"><a href=\"https://www.fda.gov/food/nutrition-facts-label/daily-value-nutrition-and-supplement-facts-labels\" target=\"_blank\" rel=\"noopener\">FDA Daily Value</a> · <a href=\"https://fdc.nal.usda.gov/\" target=\"_blank\" rel=\"noopener\">USDA FoodData Central</a> · <a href=\"https://ods.od.nih.gov/factsheets/list-all/\" target=\"_blank\" rel=\"noopener\">NIH Office of Dietary Supplements</a></p></div>\n<p class=\"limits\">These formulas are built for average people; real values can differ by about ±10% from person to person. This app doesn't give medical advice. If you're under 18, pregnant, breastfeeding or have a health condition, talk to your doctor or dietitian.</p>",
     cTitle:"🧮 Calculate my goals", cName:"What should I call you?", cNamePh:"Your name or nickname", helloT:"Hi, {0} 👋", cAge:"Age", cSex:"Sex", cFemale:"Female", cMale:"Male", cHeightCm:"Height (cm)", cHeightFt:"Height (ft / in)", cAct:"Daily activity", cPace:"Pace to goal",
     cAct_sed:"Very low (desk job, no exercise)", cAct_light:"Light (exercise 1–3 days/week)", cAct_mod:"Moderate (exercise 3–5 days/week)", cAct_high:"High (exercise 6–7 days/week)", cAct_athl:"Very high (physical job or twice-daily training)",
     cPerWeek:"/ week", cRecommended:"recommended", cUse:"Use these goals", cAuto:"Update my goals automatically when my weight changes",
@@ -1291,6 +1312,26 @@ const T = {
     verified:"Verified on the web by {0} sources · median value", nextDay:"Next day", del:"Delete",
     foot:"Calories burned are estimates. Treadmill uses the ACSM equations from speed and incline, bike uses speed bands, stairs use step rate; strength moves use MET by exercise type × body weight × time (about 2.5 min per set when no time is entered). Real values vary with pace, heart rate and body composition. Food values are averages per 100 g; use a custom entry for packaged food labels. Entries are stored only on this device."}
 };
+Object.assign(T.tr,{miTitle:"Vitaminler ve mineraller",miVit:"Vitaminler",miMin:"Mineraller",
+  miEmpty:"Bu güne henüz yiyecek ya da içecek eklemedin. Ekledikçe vitamin ve mineraller burada toplanır.",
+  miNone:"Bu günkü kayıtların hiçbirinde vitamin ve mineral verisi yok.",
+  miCov:(a,b)=>`${b} kaydın ${a} tanesinin vitamin ve mineral verisi var.`,
+  miMiss:"Verisi olmayan",miMissHint:"Paketli bir ürünü barkoduyla ya da adıyla ararsan etiketindeki değerler de eklenir.",
+  miPartial:"Paketli ürünlerde yalnızca etikette yazan vitamin ve mineraller sayıldı.",
+  miLimit:"üst sınır",miNaNote:"Sodyumda %100 bir hedef değil, aşılmaması önerilen üst sınırdır.",
+  miOfDv:"günlük değer",miTot:p=>`ort. %${p}`,
+  miNote:"Değerler, eklediğin yiyeceklerin ortalama besin içeriğinden hesaplanır; gerçek miktar ürüne, pişirme şekline ve kişiye göre değişir. Günlük değer, ABD Gıda ve İlaç Dairesi'nin (FDA) yetişkinler ve 4 yaş üstü çocuklar için belirlediği genel referanstır; senin ihtiyacın yaşına, cinsiyetine, hamilelik ya da emzirme durumuna göre farklı olabilir. Bu bölüm tıbbi tavsiye değildir; takviye almadan önce doktoruna danış.",
+  miSrc:"Kaynaklar"});
+Object.assign(T.en,{miTitle:"Vitamins and minerals",miVit:"Vitamins",miMin:"Minerals",
+  miEmpty:"Nothing logged for this day yet. Vitamins and minerals add up here as you log food and drinks.",
+  miNone:"None of this day's entries have vitamin and mineral data.",
+  miCov:(a,b)=>`${a} of ${b} entries have vitamin and mineral data.`,
+  miMiss:"No data for",miMissHint:"Search a packaged product by barcode or name and its label values are added too.",
+  miPartial:"For packaged products, only the vitamins and minerals printed on the label are counted.",
+  miLimit:"upper limit",miNaNote:"For sodium, 100% isn't a goal; it's the upper limit to stay under.",
+  miOfDv:"Daily Value",miTot:p=>`avg ${p}%`,
+  miNote:"Values are worked out from the average nutrient content of the foods you log; real amounts vary by product, cooking and person. The Daily Value is the general reference the US Food and Drug Administration (FDA) set for adults and children 4 years and older; your own needs can differ with age, sex, pregnancy or breastfeeding. This section isn't medical advice; talk to your doctor before taking supplements.",
+  miSrc:"Sources"});
 // per 100 g
 const FOODS = {
   chicken:["Tavuk göğsü (pişmiş)","Chicken breast (cooked)",165,31],
@@ -1397,6 +1438,104 @@ const SUPS = {
   pre:["Pre-workout","Pre-workout",20,0,10,"scoop","ot"]
 };
 const MIXERS=[["none",null],["water","water"],["skim","skim"],["milk2","milk2"],["milk","milk"],["almond","almondm"],["oatm","oatm"],["soym","soym"],["kefir","kefir"]];
+
+/* ---- vitamins & minerals ----
+   Per 100 g (or 100 ml), from USDA FoodData Central SR Legacy (public domain, CC0).
+   Order matches MN below. null = never measured for that food (not counted). */
+const MICRO={
+  "chicken":[6,0,0.1,0.27,0.3,0.07,0.114,13.7,0.6,4,0.34,15,1.04,29,256,1,74,228,27.6],
+  "egg":[160,0,2,1.05,0.3,0.04,0.457,0.075,0.17,47,0.89,56,1.75,12,138,1.29,142,198,30.7],
+  "beef":[3,0,0,0.12,1.2,0.046,0.176,5.38,0.382,9,2.64,18,2.6,21,318,6.31,72,198,21.5],
+  "tuna":[17,0,1.2,0.33,0.2,0.032,0.074,13.3,0.35,4,2.99,11,1.53,27,237,0.77,50,163,80.4],
+  "salmon":[58,3.9,11,3.55,0.5,0.207,0.155,8.67,0.636,26,3.23,9,0.34,27,363,0.36,59,240,24],
+  "greek":[2,0,0,0.01,0,0.023,0.278,0.208,0.063,5,0.75,100,0,11,141,0.52,35,135,9.7],
+  "yogurt":[27,0.5,0.1,0.06,0.2,0.029,0.142,0.075,0.032,7,0.37,121,0.05,12,155,0.59,46,95,2.2],
+  "milk":[46,0,0.1,0.07,0.3,0.046,0.169,0.089,0.036,5,0.45,113,0.03,10,132,0.37,43,84,3.7],
+  "feta":[125,0,0.4,0.18,1.8,0.154,0.844,0.991,0.424,32,1.69,493,0.65,19,62,2.88,917,337,15],
+  "cottage":[37,0,0.1,0.08,0,0.027,0.163,0.099,0.046,12,0.43,83,0.07,8,104,0.4,364,159,9.7],
+  "oats":[0,0,0,null,null,0.763,0.139,0.961,0.119,56,0,54,4.72,177,429,3.97,2,523,null],
+  "rice":[0,0,0,0.04,0,0.02,0.013,0.4,0.093,3,0,10,0.2,12,35,0.49,1,43,7.5],
+  "bulgur":[0,0,0,0.01,0.5,0.057,0.028,1,0.083,18,0,10,0.96,32,68,0.57,5,40,0.6],
+  "pasta":[0,0,0,0.06,0,0.02,0.02,0.4,0.049,7,0,7,0.5,18,44,0.51,1,58,26.4],
+  "bread":[0,0,0,0.22,0.2,0.533,0.243,4.78,0.087,171,0,144,3.61,23,126,0.74,490,98,22],
+  "wbread":[0,0,0,2.66,7.8,0.394,0.167,4.44,0.215,42,0,161,2.47,75,254,1.77,455,212,25.7],
+  "lentil":[0,1.5,0,0.11,1.7,0.169,0.073,1.06,0.178,181,0,19,3.33,36,369,1.27,2,180,2.8],
+  "chickpea":[1,1.3,0,0.35,4,0.116,0.063,0.526,0.139,172,0,49,2.89,48,291,1.53,7,168,3.7],
+  "potato":[0,7.4,0,0.01,2.2,0.098,0.019,1.31,0.269,9,0,8,0.31,20,328,0.27,5,40,0.3],
+  "banana":[3,8.7,0,0.1,0.5,0.031,0.073,0.665,0.367,20,0,5,0.26,27,358,0.15,1,22,1],
+  "apple":[3,4.6,0,0.18,2.2,0.017,0.026,0.091,0.041,3,0,6,0.12,5,107,0.04,1,11,0],
+  "oil":[0,0,0,14.3,60.2,0,0,0,0,0,0,1,0.56,0,1,0,2,0,0],
+  "peanut":[0,0,0,8.33,0,0.64,0.135,12.1,0.348,240,0,92,4.58,168,705,3.27,18,376,7.2],
+  "pb":[0,0,0,9.1,0.3,0.15,0.192,13.1,0.441,87,0,49,1.74,168,558,2.51,426,335,4.1],
+  "almond":[0,0,0,25.6,0,0.205,1.14,3.62,0.137,44,0,269,3.71,270,733,3.12,1,481,4.1],
+  "walnut":[1,1.3,0,0.7,2.7,0.341,0.15,1.12,0.537,98,0,98,2.91,158,441,3.09,2,346,4.9],
+  "hazelnut":[1,6.3,0,15,14.2,0.643,0.113,1.8,0.563,113,0,114,4.7,163,680,2.45,0,290,2.4],
+  "pistachio":[26,5.6,0,2.86,13.2,0.87,0.16,1.3,1.7,51,0,105,3.92,121,1025,2.2,1,490,7],
+  "cashew":[0,0.5,0,0.9,34.1,0.423,0.058,1.06,0.417,25,0,37,6.68,292,660,5.78,12,593,19.9],
+  "raisin":[0,2.3,0,0.12,3.5,0.106,0.125,0.766,0.174,5,0,50,1.88,32,749,0.22,11,101,0.6],
+  "avocado":[7,10,0,2.07,21,0.067,0.13,1.74,0.257,81,0,12,0.55,29,485,0.64,7,52,0.4],
+  "orange":[11,53.2,0,0.18,0,0.087,0.04,0.282,0.06,30,0,40,0.1,10,181,0.07,0,14,0.5],
+  "mandarin":[34,26.7,0,0.2,0,0.058,0.036,0.376,0.078,16,0,37,0.15,12,166,0.07,2,20,0.1],
+  "strawberry":[1,58.8,0,0.29,2.2,0.024,0.022,0.386,0.047,24,0,16,0.41,13,153,0.14,1,24,0.4],
+  "grape":[3,3.2,0,0.19,14.6,0.069,0.07,0.188,0.086,2,0,10,0.36,7,191,0.07,2,20,0.1],
+  "watermelon":[28,8.1,0,0.05,0.1,0.033,0.021,0.178,0.045,3,0,7,0.24,10,112,0.1,1,11,0.4],
+  "melon":[169,36.7,0,0.05,2.5,0.041,0.019,0.734,0.072,21,0,9,0.21,12,267,0.18,16,15,0.4],
+  "peach":[16,6.6,0,0.73,2.6,0.024,0.031,0.806,0.025,4,0,6,0.25,9,190,0.17,0,20,0.1],
+  "pear":[1,4.3,0,0.12,4.4,0.012,0.026,0.161,0.029,7,0,9,0.18,7,116,0.1,1,12,0.1],
+  "cherry":[3,7,0,0.07,2.1,0.027,0.033,0.154,0.049,4,0,13,0.36,11,222,0.07,0,21,0],
+  "pomegranate":[0,10.2,0,0.6,16.4,0.067,0.053,0.293,0.075,38,0,10,0.3,12,236,0.35,3,36,0.5],
+  "kiwi":[4,92.7,0,1.46,40.3,0.027,0.025,0.341,0.063,25,0,34,0.31,17,312,0.14,3,34,0.2],
+  "fig":[7,2,0,0.11,4.7,0.06,0.05,0.4,0.113,6,0,35,0.37,17,232,0.15,1,14,0.2],
+  "plum":[17,9.5,0,0.26,6.4,0.028,0.026,0.417,0.029,5,0,6,0.17,7,157,0.1,0,16,0],
+  "apricot":[96,10,0,0.89,3.3,0.03,0.04,0.6,0.054,9,0,13,0.39,10,259,0.2,1,23,0.1],
+  "whey":[0,0,0,0,0,0.609,2.02,1.14,0.607,33,2.45,469,1.13,195,500,6.18,156,1321,26.7],
+  "tea":[0,0,0,0,0,0,0.014,0,0,5,0,0,0.02,3,37,0.02,3,1,0],
+  "coffee":[0,0,0,0.01,0.1,0.014,0.076,0.191,0.001,2,0,2,0.01,3,49,0.02,2,3,0],
+  "skim":[2,0,0,0.01,0,0.045,0.182,0.094,0.037,5,0.5,122,0.03,11,156,0.42,42,101,3.1],
+  "milk2":[28,0.2,0,0.03,0.2,0.039,0.185,0.092,0.038,5,0.53,120,0.02,11,140,0.48,47,92,2.5],
+  "soym":[0,0,0,0.11,3,0.06,0.069,0.513,0.077,18,0,25,0.64,25,118,0.12,51,52,4.8],
+  "hotchoc":[51,0.2,1.1,0.03,0.2,0.039,0.182,0.133,0.04,5,0.49,114,0.42,23,197,0.63,44,105,2.7],
+  "oj":[10,50,0,0.04,0.1,0.09,0.03,0.4,0.04,30,0,11,0.2,11,200,0.05,1,17,0.1],
+  "aj":[0,0.9,0,0.01,0,0.021,0.017,0.073,0.018,0,0,8,0.12,5,101,0.02,4,7,0.1],
+  "lemonade":[0,3.9,null,0.01,0,0.006,0.021,0.016,0.006,1,0,4,0.16,2,15,0.02,4,2,0.1],
+  "cola":[0,0,0,0,0,0,0,0,0,0,0,1,0.02,0,5,0.09,3,9,0.1],
+  "diet":[0,0,0,0,0,0.005,0.023,0,0,0,0,3,0.02,0,7,0.01,4,10,0.1],
+  "lemsoda":[0,0,0,0,0,0,0,0.015,0,0,0,2,0.02,1,1,0.01,10,0,0],
+  "beer":[0,0,0,0,0,0.005,0.025,0.513,0.046,6,0.02,4,0.02,6,27,0.01,4,14,0.6],
+  "redw":[0,0,0,0,0.4,0.005,0.031,0.224,0.057,1,0,8,0.46,12,127,0.14,4,23,0.2],
+  "whitew":[0,0,0,0,0.4,0.005,0.015,0.108,0.05,1,0,9,0.27,10,71,0.12,5,18,0.1],
+  "spirit":[0,0,0,0,0,0.006,0.004,0.013,0.001,0,0,0,0.04,0,2,0.04,1,4,0],
+  "pw:whey":[0,0,0,0,0,0.609,2.02,1.14,0.607,33,2.45,469,1.13,195,500,6.18,156,1321,26.7],
+  "pw:soy":[0,0,0,0,0,0.176,0.1,1.44,0.1,176,0,178,14.5,39,81,4.03,1005,776,0.8]
+};
+// [id, unit, FDA Daily Value, Turkish, English, group v/m, upper limit?, Open Food Facts field, OFF g->unit factor]
+const MN=[
+  ["a","µg",900,"A vitamini","Vitamin A","v",0,"vitamin-a",1e6],
+  ["c","mg",90,"C vitamini","Vitamin C","v",0,"vitamin-c",1e3],
+  ["d","µg",20,"D vitamini","Vitamin D","v",0,"vitamin-d",1e6],
+  ["e","mg",15,"E vitamini","Vitamin E","v",0,"vitamin-e",1e3],
+  ["k","µg",120,"K vitamini","Vitamin K","v",0,"vitamin-k",1e6],
+  ["b1","mg",1.2,"B1 vitamini (tiamin)","Thiamin (B1)","v",0,"vitamin-b1",1e3],
+  ["b2","mg",1.3,"B2 vitamini (riboflavin)","Riboflavin (B2)","v",0,"vitamin-b2",1e3],
+  ["b3","mg",16,"B3 vitamini (niasin)","Niacin (B3)","v",0,"vitamin-pp",1e3],
+  ["b6","mg",1.7,"B6 vitamini","Vitamin B6","v",0,"vitamin-b6",1e3],
+  ["b9","µg",400,"B9 vitamini (folat)","Folate (B9)","v",0,"vitamin-b9",1e6],
+  ["b12","µg",2.4,"B12 vitamini","Vitamin B12","v",0,"vitamin-b12",1e6],
+  ["ca","mg",1300,"Kalsiyum","Calcium","m",0,"calcium",1e3],
+  ["fe","mg",18,"Demir","Iron","m",0,"iron",1e3],
+  ["mg","mg",420,"Magnezyum","Magnesium","m",0,"magnesium",1e3],
+  ["kk","mg",4700,"Potasyum","Potassium","m",0,"potassium",1e3],
+  ["zn","mg",11,"Çinko","Zinc","m",0,"zinc",1e3],
+  ["na","mg",2300,"Sodyum","Sodium","m",1,"sodium",1e3],
+  ["p","mg",1250,"Fosfor","Phosphorus","m",0,"phosphorus",1e3],
+  ["se","µg",55,"Selenyum","Selenium","m",0,"selenium",1e6]
+];
+const MI_SKIP=new Set(["water","soda"]); // plain and sparkling water: minerals vary too much by source, not counted
+// Open Food Facts stores every nutrient per 100 g in grams; convert to MN units. Returns null when the label lists none.
+function offMicro(n){ if(!n) return null; let any=false;
+  const row=MN.map(m=>{ let v=n[m[7]+"_100g"]; if(typeof v!=="number"&&m[0]==="b9") v=n["folates_100g"];
+    if(typeof v!=="number"||!isFinite(v)||v<0) return null; const x=v*m[8]; if(x>m[2]*50) return null; any=true; return Math.round(x*1000)/1000; });
+  return any?row:null; }
 const isPw=k=>typeof k==="string"&&k.startsWith("pw:");
 const pwDef=k=>{const id=k.slice(3); return SUPS[id]||(S.mypw&&S.mypw[id])||null;};
 const mixDef=m=> m==="milk"?FOODS.milk : (DRINKS[m]||null);
@@ -1404,9 +1543,10 @@ const fType=k=>DRINKS[k]?"v":"m";
 const entType=e=> e.f==="once"?(e.t==="v"?"v":"m"):fType(e.f);
 const normName=x=>String(x||"").trim().toLocaleLowerCase("tr-TR");
 function findMy(name){ const n=normName(name); return Object.keys(S.my).find(k=>normName(S.my[k][0])===n||normName(S.my[k][1])===n); }
-function upsertMy(nameTr,nameEn,k100,p100,src){
+function upsertMy(nameTr,nameEn,k100,p100,src,mi){
   const id=findMy(nameTr)||findMy(nameEn)||("my_"+Date.now().toString(36));
-  S.my[id]=[nameTr,nameEn,Math.round(k100),Math.round(p100*10)/10,src||null]; return id; }
+  const old=S.my[id], keepMi= mi || (old&&Array.isArray(old[5])?old[5]:null);
+  S.my[id]=[nameTr,nameEn,Math.round(k100),Math.round(p100*10)/10,src||null]; if(keepMi) S.my[id][5]=keepMi; return id; }
 // Exercise library: [Turkish, English, effort class, muscle group]
 // Effort class -> MET (Compendium of Physical Activities): C heavy compound 6.0, M machine/moderate 5.0, I isolation 3.5, B bodyweight 3.8
 const EX_MET={C:6.0,M:5.0,I:3.5,B:3.8};
@@ -1767,6 +1907,7 @@ function render(){
     $("lg-k").textContent=Math.round(fk2*100)+"%"; $("lg-p").textContent=Math.round(fp2*100)+"%"; $("lg-w").textContent=Math.round(fw2*100)+"%"; }
   $("b-s").textContent=fmt(sb)+" kcal"; $("b-c").textContent=fmt(cb)+" kcal"; $("b-n").textContent=fmt(fk-burned)+" kcal";
   renderHistory();
+  if(typeof renderMicro==="function") renderMicro();
   if($("sci-body")&&$("sci-body").dataset.lang!==S.lang){ $("sci-body").innerHTML=L().sciBody; $("sci-body").dataset.lang=S.lang; }
   if(typeof renderCalc==="function") renderCalc();
   if(typeof renderLists==="function") renderLists();
@@ -2161,7 +2302,7 @@ document.addEventListener("submit",e=>{
   } else if(l==="food" && it.f==="once"){ const n=$("ed-n").value.trim(), g=amtIn(num("ed-g"),entType(it)), k=num("ed-k"), p=num("ed-p");
     if(!n){$("ed-n").focus();return} if(!(g>0)){$("ed-g").focus();return} if(!(k>=0)){$("ed-k").focus();return}
     it.n=n; it.g=Math.round(g*10)/10; it.k100=k; it.p100=p>=0?p:0;
-    if($("ed-save").checked){ const id=upsertMy(n,n,it.k100,it.p100,null); const keepPh=it.ph; Object.keys(it).forEach(k2=>delete it[k2]); it.f=id; it.g=Math.round(g*10)/10; if(keepPh) it.ph=keepPh; fillSelects(); }
+    if($("ed-save").checked){ const id=upsertMy(n,n,it.k100,it.p100,null,it.mi||null); const keepPh=it.ph; Object.keys(it).forEach(k2=>delete it[k2]); it.f=id; it.g=Math.round(g*10)/10; if(keepPh) it.ph=keepPh; fillSelects(); }
   } else if(l==="food"){
     if(it.f==="custom"){const n=$("ed-n").value.trim(),k=num("ed-k"),p=num("ed-p");
       if(!n||!(k>=0)){$("ed-n").focus();return} it.n=n;it.k=k;it.p=p>=0?p:0;}
@@ -2201,7 +2342,7 @@ function offPick(p){
   const pr=n["proteins_100g"];
   const name=String(p[`product_name_${S.lang}`]||p.product_name||p.product_name_en||"").trim();
   if(!name||typeof k!=="number"||!(k>=0)||k>950) return null;
-  const img=String(p.image_front_small_url||p.image_small_url||p.image_front_thumb_url||""); return {img:/^https:\/\/[a-z.]*openfoodfacts\.org\//.test(img)?img:"",code:String(p.code||""),name:name.slice(0,90),brand:String(Array.isArray(p.brands)?p.brands.join(", "):(p.brands||"")).split(",")[0].trim().slice(0,40),k:Math.round(k),p:typeof pr==="number"&&pr>=0&&pr<100?Math.round(pr*10)/10:0};
+  const img=String(p.image_front_small_url||p.image_small_url||p.image_front_thumb_url||""); return {img:/^https:\/\/[a-z.]*openfoodfacts\.org\//.test(img)?img:"",code:String(p.code||""),name:name.slice(0,90),brand:String(Array.isArray(p.brands)?p.brands.join(", "):(p.brands||"")).split(",")[0].trim().slice(0,40),k:Math.round(k),p:typeof pr==="number"&&pr>=0&&pr<100?Math.round(pr*10)/10:0,mi:offMicro(n)};
 }
 async function offFetch(url){ const r=await fetch(url,{headers:{Accept:"application/json"}}); if(!r.ok) throw {code:"http",status:r.status}; return r.json(); }
 async function offSearch(q){
@@ -2224,8 +2365,8 @@ $("lk-res").addEventListener("click",e=>{
   const gramsIn=+$("lk-g").value, grams=Math.round(amtIn(gramsIn,"m")*10)/10;
   const nm=h.brand?`${h.name} (${h.brand})`:h.name;
   let id=null;
-  if(S.saveNew){ id=upsertMy(nm,nm,h.k,h.p,[{t:"Open Food Facts",u:`https://world.openfoodfacts.org/product/${encodeURIComponent(h.code)}`,k:h.k,p:h.p,i:h.img||undefined}]); if(grams>0) day().food.push({f:id,g:grams}); }
-  else if(grams>0) day().food.push({f:"once",n:nm,g:grams,k100:h.k,p100:h.p});
+  if(S.saveNew){ id=upsertMy(nm,nm,h.k,h.p,[{t:"Open Food Facts",u:`https://world.openfoodfacts.org/product/${encodeURIComponent(h.code)}`,k:h.k,p:h.p,i:h.img||undefined}],h.mi||null); if(grams>0) day().food.push({f:id,g:grams}); }
+  else if(grams>0){ const o={f:"once",n:nm,g:grams,k100:h.k,p100:h.p}; if(h.mi) o.mi=h.mi; day().food.push(o); }
   save(); fillSelects(); if(id) $("f-sel").value=id; render();
   $("lk-status").textContent=L().lkAdded(nm,`${gramsIn} ${uLbl("m")}`); $("lk-status").classList.remove("err");
 });
@@ -2304,12 +2445,59 @@ $("h-body").addEventListener("click",e=>{const b=e.target.closest("[data-day]");
 
 /* ---- storage: everything stays on this device (localStorage) ---- */
 let syncState="device";
+/* ---- vitamins & minerals: per-day totals ---- */
+// Returns {row:[19 numbers or null], has:bool, partial:bool, skip:bool} for one food entry.
+function microOf(e){
+  const add=(acc,row,f)=>{ if(!row) return; row.forEach((v,i)=>{ if(typeof v==="number") acc[i]=(acc[i]||0)+v*f; }); };
+  const acc=MN.map(()=>null);
+  if(!e||!(+e.g>0)&&e.f!=="custom") return {row:acc,has:false,partial:false,skip:false};
+  if(MI_SKIP.has(e.f)) return {row:acc,has:false,partial:false,skip:true};
+  let row=null;
+  if(isPw(e.f)){ row=MICRO[e.f]||null;
+    if(e.mx&&e.mx!=="none"&&+e.ml>0){ const mr= e.mx==="milk"?MICRO.milk:MICRO[e.mx]; add(acc,mr,+e.ml/100); } }
+  else if(e.f==="once") row=Array.isArray(e.mi)?e.mi:null;
+  else if(e.f==="custom") row=null;
+  else if(S.my&&S.my[e.f]) row=Array.isArray(S.my[e.f][5])?S.my[e.f][5]:null;
+  else row=MICRO[e.f]||null;
+  add(acc,row,(+e.g||0)/100);
+  const fromLabel= e.f==="once" || (S.my&&S.my[e.f]&&!MICRO[e.f]);
+  return {row:acc,has:!!row,partial:!!row&&fromLabel&&row.some(v=>v==null),skip:false};
+}
+function dayMicro(dk){
+  const d=S.days[dk], tot=MN.map(()=>0); let n=0,cov=0,partial=false; const miss=[];
+  if(!d) return {tot,n,cov,partial,miss};
+  d.food.forEach(e=>{ const r=microOf(e); if(r.skip) return; n++;
+    r.row.forEach((v,i)=>{ if(typeof v==="number") tot[i]+=v; });
+    if(r.has){ cov++; if(r.partial) partial=true; } else { const nm=foodVals(e)[2]; if(nm&&!miss.includes(nm)) miss.push(nm); } });
+  return {tot,n,cov,partial,miss};
+}
+function miFmt(v){ const a=Math.abs(v), o= a>=100?{maximumFractionDigits:0}: a>=10?{maximumFractionDigits:1}: a>=1?{maximumFractionDigits:1}:{maximumFractionDigits:2};
+  return v.toLocaleString(LOC(),o); }
+function renderMicro(){
+  const body=$("mi-body"); if(!body) return; const t=L(), x=dayMicro(cur), en=S.lang!=="tr";
+  const unit=u=> u==="µg"&&en?"mcg":u;
+  if(!x.n){ body.innerHTML=`<p class="empty">${esc(t.miEmpty)}</p>`; $("mi-tot").textContent=""; return; }
+  const row=(m,i)=>{ const v=x.tot[i], pct=Math.round(v/m[2]*100), nm=S.lang==="tr"?m[3]:m[4];
+    return `<div class="mi-row${m[6]?" lim":""}${m[6]&&pct>100?" over":""}"><span class="nm">${esc(nm)}${m[6]?` <small>(${esc(t.miLimit)})</small>`:""}</span><span class="v"><b>${S.lang==="tr"?"%"+pct:pct+"%"}</b> · ${miFmt(v)} / ${miFmt(m[2])} ${unit(m[1])}</span><div class="bar" role="img" aria-label="${esc(nm)} ${pct}%"><i style="width:${Math.min(100,pct)}%"></i></div></div>`; };
+  const grp=(g,title)=>`<div class="mi-group"><h3>${esc(title)}</h3>${MN.map((m,i)=>m[5]===g?row(m,i):"").join("")}</div>`;
+  let h="";
+  h+=`<p class="mi-cov">${esc(t.miCov(x.cov,x.n))}</p>`;
+  if(x.cov){ h+=grp("v",t.miVit)+grp("m",t.miMin)+`<p class="mi-note">${esc(t.miNaNote)}</p>`; }
+  else h+=`<p class="empty">${esc(t.miNone)}</p>`;
+  if(x.miss.length) h+=`<p class="mi-note"><b>${esc(t.miMiss)}:</b> ${x.miss.slice(0,6).map(esc).join(", ")}${x.miss.length>6?` +${x.miss.length-6}`:""}. ${esc(t.miMissHint)}</p>`;
+  if(x.partial) h+=`<p class="mi-note">${esc(t.miPartial)}</p>`;
+  h+=`<p class="mi-note">${esc(t.miNote)}</p><p class="mi-note">${esc(t.miSrc)}: <a href="https://www.fda.gov/food/nutrition-facts-label/daily-value-nutrition-and-supplement-facts-labels" target="_blank" rel="noopener">FDA Daily Value</a> · <a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener">USDA FoodData Central</a> · <a href="https://ods.od.nih.gov/factsheets/list-all/" target="_blank" rel="noopener">NIH ODS</a></p>`;
+  body.innerHTML=h;
+  // header: average % across vitamins and minerals with a limit excluded (sodium)
+  if(x.cov){ const ps=MN.map((m,i)=>m[6]?null:Math.min(100,x.tot[i]/m[2]*100)).filter(v=>v!=null); $("mi-tot").textContent=t.miTot(Math.round(ps.reduce((a,b)=>a+b,0)/ps.length)); }
+  else $("mi-tot").textContent="";
+}
 function setSync(st){syncState=st;const el=$("sync"),t=L(); el.className="sync ok"; $("sync-t").textContent=t.syncDevice;}
 
 /* ---- collapsible sections (open/closed state kept per browser) ---- */
-const COLL=[["sci-h","sci"],["g-h","goals"],["s-h","summary"],["f-h","food"],["pw-h","pw"],["st-h","str"],["c-h","car"],["h-h","hist"],["ls-h","lists"]];
+const COLL=[["sci-h","sci"],["g-h","goals"],["s-h","summary"],["mi-h","micro"],["f-h","food"],["pw-h","pw"],["st-h","str"],["c-h","car"],["h-h","hist"],["ls-h","lists"]];
 if(!S.coll||typeof S.coll!=="object") S.coll={};
-["lists","food","pw","str","car","hist","goals","sci"].forEach(k=>{ S.coll[k]=true; }); // menus always start closed on every launch // start closed: the home screen stays short
+["lists","food","pw","str","car","hist","goals","sci","micro"].forEach(k=>{ S.coll[k]=true; }); // menus always start closed on every launch // start closed: the home screen stays short
 const COLL_APPLY={}; window.__collOnly=key=>{ Object.keys(COLL_APPLY).forEach(k=>{ if(k!==key&&!S.coll[k]){ S.coll[k]=true; COLL_APPLY[k](); } }); };
 COLL.forEach(([hid,key])=>{
   const h=$(hid); if(!h) return; const sec=h.closest("section"), head=h.closest(".sec-head")||h;
@@ -2371,7 +2559,7 @@ $("ds-add").onclick=()=>{ const t=L(), n=$("ds-n").value.trim(), k=+$("ds-k").va
 const LS_CATS={food:{lbl:"lsFoods",built:()=>FOODS,mine:()=>S.my},drink:{lbl:"lsDrinks",built:()=>DRINKS,mine:()=>({})},pw:{lbl:"lsPw",built:()=>SUPS,mine:()=>S.mypw},ex:{lbl:"lsEx",built:()=>EXS,mine:()=>({})}};
 let lsWipeArmed=false;
 function retireMyFood(id){ const d=S.my[id]; if(!d) return;
-  Object.values(S.days).forEach(day=>day.food.forEach((e,i)=>{ if(e.f===id){ const o={f:"once",n:N(d),g:e.g,k100:d[2],p100:d[3]}; if(e.ph)o.ph=e.ph; day.food[i]=o; } }));
+  Object.values(S.days).forEach(day=>day.food.forEach((e,i)=>{ if(e.f===id){ const o={f:"once",n:N(d),g:e.g,k100:d[2],p100:d[3]}; if(e.ph)o.ph=e.ph; if(Array.isArray(d[5]))o.mi=d[5]; day.food[i]=o; } }));
   delete S.my[id]; }
 function retireMyPw(id){ const d=S.mypw[id]; if(!d) return;
   Object.values(S.days).forEach(day=>day.food.forEach(e=>{ if(e.f==="pw:"+id){ e.f="pw:_once"; e.nm=d[0]; e.k100=d[2]; e.p100=d[3]; } }));

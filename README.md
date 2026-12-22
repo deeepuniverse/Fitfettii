@@ -27,5 +27,6 @@
 ## Veriler
 
 - Ürün araması **Open Food Facts** açık veritabanını kullanır (ODbL lisansı; uygulamada kaynak belirtilir).
+- Vitamin ve mineral değerleri **USDA FoodData Central (SR Legacy)** verisinden alınır (kamu malı, CC0). Günlük değerler ABD **FDA Daily Value** tablosundandır. Paketli ürünlerde Open Food Facts etiket değerleri kullanılır.
 - Kayıtlar tarayıcıda saklanır. Telefon değişikliğinde **Yedekleme → Yedeği indir**, yeni cihazda **Yedeği yükle**.
 - Uygulama tıbbi tavsiye vermez.
